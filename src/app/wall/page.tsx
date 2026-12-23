@@ -5,6 +5,7 @@ import { DeleteOwnButton } from "@/components/delete-own-button";
 import { WallForm } from "@/components/wall-form";
 import { event, wall } from "@/lib/content";
 import { listWall, wallOpen } from "@/lib/db";
+import { isEventOver } from "@/lib/event-phase";
 import { GUEST_COOKIE } from "@/lib/guest";
 import { ownerFromCookie } from "@/lib/identity";
 
@@ -32,9 +33,11 @@ export default async function WallPage() {
   const owner = ownerFromCookie((await cookies()).get(GUEST_COOKIE)?.value);
   const [posts, open] = await Promise.all([listWall(owner, SHOWN), wallOpen()]);
 
+  const over = isEventOver();
+
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col px-6 pt-10 sm:pt-16">
-      <AutoRefresh seconds={REFRESH_SEC} />
+      {!over && <AutoRefresh seconds={REFRESH_SEC} />}
       <p className="text-sm font-semibold uppercase tracking-[0.18em] text-rose">{event.name}</p>
       <h1 className="mt-3 font-display text-4xl font-semibold leading-tight tracking-tight [font-variation-settings:'SOFT'_100] sm:text-5xl">
         {wall.title}
@@ -43,7 +46,11 @@ export default async function WallPage() {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[360px_1fr] lg:items-start">
         <section aria-label="Write a post" className="rounded-3xl border border-line bg-surface p-5 lg:sticky lg:top-20">
-          {open === false ? <p className="text-sm text-muted">{wall.closed}</p> : <WallForm />}
+          {over || open === false ? (
+            <p className="text-sm text-muted">{over ? wall.past : wall.closed}</p>
+          ) : (
+            <WallForm />
+          )}
         </section>
 
         <section aria-label="Posts" className="min-w-0">

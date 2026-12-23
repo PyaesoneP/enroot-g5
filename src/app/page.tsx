@@ -4,6 +4,7 @@ import { placeAtDefaults } from "@/activities/charm-builder/picks";
 import { CharmStrip } from "@/components/charm-strip";
 import { charms, event } from "@/lib/content";
 import { rsvpCount } from "@/lib/db";
+import { isEventOver } from "@/lib/event-phase";
 
 // Live sign-up count (#15). Re-validated server-side every 30 s; renders
 // nothing when the organiser hides the count or the lookup fails.
@@ -20,6 +21,7 @@ async function LiveCount() {
 }
 
 export default async function Home() {
+  const over = isEventOver();
   return (
     <main>
       {/* Hero */}
@@ -31,7 +33,7 @@ export default async function Home() {
           <h1 className="mt-3 font-display text-5xl font-semibold leading-[1.02] tracking-tight [font-variation-settings:'SOFT'_100] sm:text-6xl">
             {event.name}
           </h1>
-          <p className="mt-4 max-w-prose text-lg leading-8 text-muted">{event.summary}</p>
+          <p className="mt-4 max-w-prose text-lg leading-8 text-muted">{over ? event.past.summary : event.summary}</p>
 
           {/* Key facts: above the fold on a 360 px phone (SRS F-01) */}
           <dl className="mt-6 grid max-w-md grid-cols-[auto_1fr] gap-x-5 gap-y-2 rounded-2xl border border-line bg-surface p-4 text-sm">
@@ -59,9 +61,17 @@ export default async function Home() {
             >
               How it works
             </Link>
+            {over && (
+              <Link
+                href="/gallery"
+                className="inline-flex items-center rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold hover:border-ink"
+              >
+                See the gallery
+              </Link>
+            )}
           </div>
-          <p className="mt-4 max-w-prose text-sm text-muted">{event.status}</p>
-          <LiveCount />
+          <p className="mt-4 max-w-prose text-sm text-muted">{over ? event.past.status : event.status}</p>
+          {!over && <LiveCount />}
         </div>
 
         <div className="relative mx-auto w-full max-w-sm">

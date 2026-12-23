@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { bot } from "@/lib/content";
 import { commandOf, fill } from "@/lib/bot";
+import { isEventOver } from "@/lib/event-phase";
 import { rsvpCountStatus } from "@/lib/db";
 import { secretMatches } from "@/lib/secrets";
 
@@ -34,8 +35,14 @@ export async function POST(req: Request) {
   const text = update?.message?.text;
   if (chatId === undefined || typeof text !== "string") return ack();
 
+  const command = commandOf(text);
+  if (isEventOver()) {
+    if (command !== "count" && command !== "start" && command !== "help") return ack();
+    return NextResponse.json({ method: "sendMessage", chat_id: chatId, text: fill(bot.eventOver, { siteUrl: bot.siteUrl }) });
+  }
+
   let reply: string;
-  switch (commandOf(text)) {
+  switch (command) {
     case "count": {
       const r = await rsvpCountStatus();
       reply =

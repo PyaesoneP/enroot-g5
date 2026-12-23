@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { charms, event } from "@/lib/content";
+import { isEventOver } from "@/lib/event-phase";
 import { serializePicks, vibeOf, type Picks } from "@/activities/charm-builder/picks";
 
 type Status = "idle" | "sending" | "done" | "error";
@@ -79,6 +80,10 @@ export function SignupForm({ picks }: { picks: Picks }) {
         </p>
       </div>
     );
+  }
+
+  if (isEventOver()) {
+    return <p className="border-t border-line pt-4 text-center text-sm text-muted">{event.past.signupClosed}</p>;
   }
 
   return (

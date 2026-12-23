@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import type { VibeId } from "@/lib/content";
+import { event, type VibeId } from "@/lib/content";
+import { isEventOver } from "@/lib/event-phase";
 import { hasUnknownIds, parsePicks, vibeOf } from "@/activities/charm-builder/picks";
 import { rsvp } from "@/lib/db";
 import { release, reserve } from "@/lib/rate-limit";
@@ -12,6 +13,10 @@ import { cleanText, readJsonObject } from "@/lib/http";
 const MAX_BODY_BYTES = 4 * 1024;
 
 export async function POST(req: Request) {
+  // Checked here too: a page left open since before the event still has the form.
+  if (isEventOver()) {
+    return NextResponse.json({ error: event.past.signupClosed }, { status: 403 });
+  }
   const read = await readJsonObject(req, MAX_BODY_BYTES);
   if (!read.ok) return read.res;
   const b = read.body;
