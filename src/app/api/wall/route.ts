@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { wall } from "@/lib/content";
+import { isEventOver } from "@/lib/event-phase";
 import { deleteWall, postWall } from "@/lib/db";
 import { cleanText, isUuid, readJsonObject } from "@/lib/http";
 import { clientIp, ensureGuest, guestId } from "@/lib/identity";
@@ -15,6 +16,9 @@ import { charCount as chars, MAX_NAME_CHARS, MAX_POST_CHARS } from "@/lib/wall-r
 const MAX_BODY_BYTES = 4 * 1024;
 
 export async function POST(req: Request) {
+  if (isEventOver()) {
+    return NextResponse.json({ error: wall.past }, { status: 403 });
+  }
   const read = await readJsonObject(req, MAX_BODY_BYTES);
   if (!read.ok) return read.res;
 

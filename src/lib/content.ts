@@ -17,12 +17,16 @@ export type EventContent = {
   host: string;
   cohort: string;
   date: string;
+  // ISO time with offset. Copy and forms switch to the past at this moment.
+  endsAt: string;
   dateLabel: string;
   timeLabel: string;
   venue: string;
   summary: string;
   description: string;
   status: string;
+  // Replaces summary/status, and answers sign-ups, once endsAt has passed.
+  past: { summary: string; status: string; signupClosed: string };
   schedule: ScheduleItem[];
   timeline: TimelineStep[];
 };
@@ -76,6 +80,8 @@ export type BotContent = {
   window: { start: string; end: string };
   startReply: string;
   countReply: string;
+  // Answers every command after the event.
+  eventOver: string;
   // Shown when the organiser hides the live count (not an outage).
   countHidden: string;
   countUnavailable: string;
@@ -97,6 +103,8 @@ export type WallContent = {
   anonymous: string;
   empty: string;
   closed: string;
+  // Replaces the form after the event.
+  past: string;
   unavailable: string;
   filtered: string;
   deleteConfirm: string;

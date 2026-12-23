@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --no-warnings --conditions=react-server --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/event-phase.test.mjs && npm run test:stopwords",
+    "test:stopwords": "node --no-warnings --conditions=react-server --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs scripts/stopwords-check.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

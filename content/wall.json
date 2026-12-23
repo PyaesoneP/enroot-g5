@@ -6,6 +6,7 @@
   "anonymous": "Anonymous",
   "empty": "No posts yet. Be the first to write something.",
   "closed": "The wall is closed for new posts right now. You can still read it.",
+  "past": "The event is over, so the wall no longer takes new posts.",
   "unavailable": "Can't load the wall right now. Try again in a minute.",
   "filtered": "That post has a word we filter out. Please rephrase it.",
   "deleteConfirm": "Delete your post? This can't be undone."

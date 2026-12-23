@@ -35,12 +35,19 @@ process**.
 
 ## Status
 
-The live page is currently a **holding page**: theme (Friendship), date
-(Thu 19 Nov 2026), venue (Root Cove) and a timeline. The theme was drawn 6 Oct;
-the real event site is the next build: landing + Charm & Chatter activity page +
-"Make your bracelet" builder + RSVP for the first milestone, then the
-friendship wall, gallery and Telegram bot as optional extras, per the ADRs
-above.
+The event took place on Thu 19 Nov 2026. From `endsAt` in `content/event.json`
+the site switches itself to after-event mode (`src/lib/event-phase.ts`): the
+landing page says it has wrapped up, sign-ups and wall posts are refused by the
+page and the API, and the bot answers every command with a closing message. The
+bracelet builder and gallery stay open.
+
+**Data deletion:** the sign-up form and the wall both promise deletion by
+19 Dec 2026. This is a manual step in the Supabase SQL editor:
+
+```sql
+delete from public.rsvps;
+delete from public.wall_posts;
+```
 
 ## Requirements (from the ROOTech brief)
 
@@ -150,9 +157,11 @@ stored row (the panel says the sign-up stands).
 ## Telegram bot
 
 Features (#18): `/count` (live sign-up count), charm of the day (09:00 SGT,
-1 to 18 Nov), and event-day nudges (19 Nov at 09:00 and 16:00 SGT). The crons
-are in `vercel.json` and the copy is in `content/bot.json`. Hobby crons fire
-somewhere within the scheduled hour.
+1 to 18 Nov), and event-day nudges (19 Nov at 09:00 and 16:00 SGT). The copy is
+in `content/bot.json`. Its two crons were removed from `vercel.json` after the
+event; the routes remain for previews. To run another event, schedule
+`/api/telegram/morning` at `0 1 * * *` and `/api/telegram/afternoon` at
+`0 8 * * *` again.
 
 One-time setup:
 
