@@ -22,7 +22,7 @@ export function CharmBuilderPreview({ output }: { output: Picks }) {
         ))}
       </ol>
       {vibe && (
-        <p className="rounded-full bg-blush px-3 py-0.5 text-xs font-semibold">
+        <p className="rounded-full bg-blush px-3 py-0.5 text-sm font-semibold">
           {vibe.label}
           <span className="sr-only"> vibe</span>
         </p>

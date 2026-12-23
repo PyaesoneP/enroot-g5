@@ -60,10 +60,10 @@ export function WallForm() {
           rows={4}
           placeholder={wall.placeholder}
           aria-describedby="wall-count"
-          className="resize-y rounded-lg border border-line bg-paper px-3 py-2 text-base font-normal outline-none focus:border-rose"
+          className="resize-y rounded-lg border border-line bg-paper px-3.5 py-2.5 text-base font-normal outline-none focus:border-rose focus:ring-2 focus:ring-rose/30"
         />
       </label>
-      <p id="wall-count" className={`-mt-2 text-right text-xs ${over ? "font-semibold text-rose" : "text-muted"}`}>
+      <p id="wall-count" className={`-mt-2 text-right text-sm ${over ? "font-semibold text-rose" : "text-muted"}`}>
         {used} / {MAX_POST_CHARS}
       </p>
       <label className="flex flex-col gap-1 text-sm">
@@ -74,10 +74,10 @@ export function WallForm() {
           maxLength={MAX_NAME_CHARS}
           onChange={(e) => setName(e.target.value)}
           placeholder={wall.anonymous}
-          className="rounded-lg border border-line bg-paper px-3 py-2 text-base outline-none focus:border-rose"
+          className="rounded-lg border border-line bg-paper px-3.5 py-2.5 text-base outline-none focus:border-rose focus:ring-2 focus:ring-rose/30"
         />
       </label>
-      <p className="text-xs text-muted">{wall.notice}</p>
+      <p className="text-sm text-muted">{wall.notice}</p>
       {message && (
         <p className="text-sm text-rose" role="alert">
           {message}

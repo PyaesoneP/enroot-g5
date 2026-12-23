@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { PageIntro } from "@/components/page-intro";
 import { activity, charms, event } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -8,29 +9,25 @@ export const metadata: Metadata = {
   description: `${activity.tagline} ${event.dateLabel}, ${event.timeLabel}, ${event.venue}.`,
 };
 
-const sectionHeading = "font-display text-2xl font-semibold [font-variation-settings:'SOFT'_100]";
+const sectionHeading = "font-display text-4xl font-medium tracking-tight";
 
 export default function ActivityPage() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col px-6 pt-10 sm:pt-16">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-rose">How it works</p>
-      <h1 className="mt-3 font-display text-4xl font-semibold leading-tight tracking-tight [font-variation-settings:'SOFT'_100] sm:text-5xl">
-        {activity.name}
-      </h1>
-      <p className="mt-3 max-w-prose text-lg leading-8 text-muted">{activity.tagline}</p>
-      <p className="mt-2 text-sm font-medium">
-        {event.dateLabel}, {event.timeLabel} &middot; {event.venue}
-      </p>
-
+    <main>
+      <PageIntro title={activity.name}>
+        <p>{activity.tagline}</p>
+        <p className="text-base text-on-velvet">
+          {event.dateLabel}, {event.timeLabel}, {event.venue}
+        </p>
+      </PageIntro>
+      <div className="mx-auto flex w-full max-w-6xl flex-col px-6 pt-10 sm:pt-14">
       {/* How it works */}
-      <section className="mt-12">
-        <ol className="grid gap-4 sm:grid-cols-2">
+      <section>
+        <ol className="grid gap-x-12 sm:grid-cols-2">
           {activity.howItWorks.map((step, i) => (
-            <li key={i} className="rounded-2xl border border-line bg-surface p-5">
-              <span className="font-display text-4xl font-semibold text-rose [font-variation-settings:'SOFT'_100]">
-                {i + 1}
-              </span>
-              <p className="mt-2 leading-7">{step}</p>
+            <li key={i} className="flex gap-6 border-t border-line py-6">
+              <span className="w-10 shrink-0 font-display text-5xl leading-none text-rose">{i + 1}</span>
+              <p className="text-lg leading-7">{step}</p>
             </li>
           ))}
         </ol>
@@ -38,11 +35,11 @@ export default function ActivityPage() {
       </section>
 
       {/* Vibes: the pairing groups */}
-      <section className="mt-12">
+      <section className="mt-16">
         <h2 className={sectionHeading}>Four vibes, four tables</h2>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {charms.vibes.map((vibe) => (
-            <li key={vibe.id} className="rounded-2xl border border-line bg-surface p-5">
+            <li key={vibe.id} className="rounded-2xl bg-blush p-6">
               <div className="flex gap-1.5" aria-hidden>
                 {charms.charms
                   .filter((c) => vibe.categories.includes(c.category))
@@ -53,20 +50,20 @@ export default function ActivityPage() {
                     </span>
                   ))}
               </div>
-              <p className="mt-3 font-display text-xl font-semibold [font-variation-settings:'SOFT'_100]">{vibe.label}</p>
-              <p className="mt-1 text-sm leading-6 text-muted">{vibe.blurb}</p>
+              <p className="mt-3 font-display text-2xl font-semibold">{vibe.label}</p>
+              <p className="mt-1 leading-6 text-muted">{vibe.blurb}</p>
             </li>
           ))}
         </ul>
       </section>
 
       {/* Materials + schedule */}
-      <div className="mt-12 grid gap-10 md:grid-cols-2">
+      <div className="mt-16 grid gap-14 md:grid-cols-2">
         <section>
           <h2 className={sectionHeading}>What you get</h2>
-          <ul className="mt-4 flex flex-wrap gap-2">
+          <ul className="mt-5 border-t border-line">
             {activity.materials.map((item, i) => (
-              <li key={i} className="rounded-full bg-blush px-4 py-2 text-sm">
+              <li key={i} className="border-b border-line py-3">
                 {item}
               </li>
             ))}
@@ -75,27 +72,28 @@ export default function ActivityPage() {
 
         <section>
           <h2 className={sectionHeading}>Schedule</h2>
-          <dl className="mt-4 space-y-3">
+          <dl className="mt-5 border-t border-line">
             {event.schedule.map((item, i) => (
-              <div key={i} className="rounded-2xl border border-line bg-surface p-4">
-                <dt className="text-sm font-semibold text-rose">{item.time}</dt>
-                <dd className="mt-1 text-sm">{item.detail}</dd>
+              <div key={i} className="grid gap-x-6 border-b border-line py-3 sm:grid-cols-[9rem_1fr]">
+                <dt className="font-semibold">{item.time}</dt>
+                <dd>{item.detail}</dd>
               </div>
             ))}
           </dl>
         </section>
       </div>
 
-      <div className="mt-12 rounded-3xl bg-blush p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
-        <p className="font-display text-xl font-semibold [font-variation-settings:'SOFT'_100]">
+      <div className="velvet mt-16 rounded-3xl p-7 sm:flex sm:items-center sm:justify-between sm:p-10">
+        <p className="font-display text-3xl font-medium">
           Not sure which charms are you?
         </p>
         <Link
           href="/make"
-          className="mt-4 inline-flex rounded-full bg-rose px-5 py-3 text-sm font-semibold text-rose-ink hover:opacity-90 sm:mt-0"
+          className="mt-5 inline-flex min-h-12 shrink-0 items-center rounded-full bg-on-velvet px-6 font-semibold text-velvet transition-colors hover:bg-white sm:mt-0"
         >
           Try them on first
         </Link>
+      </div>
       </div>
     </main>
   );

@@ -48,12 +48,12 @@ export function DeleteOwnButton({
         type="button"
         onClick={remove}
         disabled={busy}
-        className="rounded-full border border-line px-3 py-1 text-xs font-semibold text-muted hover:border-rose hover:text-rose disabled:opacity-40"
+        className="rounded-full border border-line px-3 py-1 text-sm font-semibold text-muted hover:border-rose hover:text-rose disabled:opacity-40"
       >
         {busy ? "Deleting..." : label}
       </button>
       {error && (
-        <span className="text-xs text-rose" role="alert">
+        <span className="text-sm text-rose" role="alert">
           {error}
         </span>
       )}

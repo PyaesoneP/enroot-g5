@@ -65,12 +65,12 @@ export function SignupForm({ picks }: { picks: Picks }) {
     const changed = submittedPicks !== picksKey;
     return (
       <div className="rounded-2xl bg-blush p-4 text-center" role="status">
-        <p className="font-display text-2xl font-semibold [font-variation-settings:'SOFT'_100]">
+        <p className="font-display text-2xl font-semibold">
           You&apos;re on the list
         </p>
         {vibe && <p className="mt-1 text-sm">{charms.vibeTable.replace("{vibe}", vibeLabel(vibe))}</p>}
         {changed && (
-          <p className="mt-2 text-xs text-muted">
+          <p className="mt-2 text-sm text-muted">
             You edited the bracelet since signing up — your sign-up stands as it was. More charms
             at the table on the day.
           </p>
@@ -89,7 +89,7 @@ export function SignupForm({ picks }: { picks: Picks }) {
   return (
     <form onSubmit={submit} className="flex flex-col gap-3 border-t border-line pt-4">
       <p className="text-sm font-semibold">Sign up for {event.name}</p>
-      <p className="text-xs text-muted">
+      <p className="text-sm text-muted">
         Optional. We use it to plan the four vibe tables and charm stock — walk-ins stay welcome.
       </p>
       <label className="flex flex-col gap-1 text-sm">
@@ -100,7 +100,7 @@ export function SignupForm({ picks }: { picks: Picks }) {
           maxLength={40}
           onChange={(e) => setNickname(e.target.value)}
           placeholder="anonymous"
-          className="rounded-lg border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-rose"
+          className="rounded-lg border border-line bg-paper px-3.5 py-2.5 text-base outline-none focus:border-rose focus:ring-2 focus:ring-rose/30"
         />
       </label>
       <label className="flex flex-col gap-1 text-sm">
@@ -108,7 +108,7 @@ export function SignupForm({ picks }: { picks: Picks }) {
         <select
           value={groupSize}
           onChange={(e) => setGroupSize(Number(e.target.value))}
-          className="rounded-lg border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-rose"
+          className="rounded-lg border border-line bg-paper px-3.5 py-2.5 text-base outline-none focus:border-rose focus:ring-2 focus:ring-rose/30"
         >
           {[1, 2, 3, 4, 5].map((n) => (
             <option key={n} value={n}>
@@ -118,11 +118,11 @@ export function SignupForm({ picks }: { picks: Picks }) {
         </select>
       </label>
       {vibeNow && (
-        <p className="text-xs text-muted">
+        <p className="text-sm text-muted">
           Your full bracelet is {vibeNow.label} — it goes with the sign-up.
         </p>
       )}
-      <label className="flex items-start gap-2 text-xs">
+      <label className="flex items-start gap-2 text-sm">
         <input
           type="checkbox"
           checked={consent}

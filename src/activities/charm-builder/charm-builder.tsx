@@ -95,11 +95,10 @@ export function CharmBuilder() {
           {charms.staleLink}
         </p>
       )}
-      <div className="grid gap-8 lg:grid-cols-[360px_1fr] lg:items-start">
+      <div className="grid gap-8 lg:grid-cols-[400px_1fr] lg:items-start">
       {/* Bracelet + picks */}
       <section className="flex flex-col gap-4 rounded-3xl border border-line bg-surface p-5 lg:sticky lg:top-20">
-        <div className="relative">
-          <div aria-hidden className="absolute inset-x-[5%] inset-y-[20%] rounded-full bg-blush blur-2xl" />
+        <div className="velvet -mx-5 -mt-5 rounded-t-3xl px-5 pt-3 pb-4">
           <Bracelet
             picks={picks}
             onSlotClick={tapSlot}
@@ -120,7 +119,7 @@ export function CharmBuilder() {
                     className="relative block h-12 w-14 rounded-lg border border-line bg-paper p-1 hover:border-rose sm:h-14 sm:w-16"
                   >
                     <Image src={`/charms/${id}.webp`} alt="" fill sizes="64px" unoptimized className="object-contain p-1" />
-                    <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-xs text-paper">
+                    <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-sm text-paper">
                       &times;
                     </span>
                   </button>
@@ -136,10 +135,10 @@ export function CharmBuilder() {
         </p>
         {vibe && (
           <div className="rounded-2xl bg-blush p-4 text-center" aria-live="polite">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose">Your vibe</p>
-            <p className="mt-1 font-display text-3xl font-semibold [font-variation-settings:'SOFT'_100]">{vibe.label}</p>
+            <p className="text-sm">Your vibe</p>
+            <p className="mt-1 font-display text-4xl font-medium">{vibe.label}</p>
             <p className="mt-1 text-sm">{vibe.blurb}</p>
-            <p className="mt-2 text-xs text-muted">{charms.vibeTable.replace("{vibe}", vibe.label)}</p>
+            <p className="mt-2 text-sm text-muted">{charms.vibeTable.replace("{vibe}", vibe.label)}</p>
           </div>
         )}
         <div className="flex flex-wrap justify-center gap-3">
@@ -162,7 +161,7 @@ export function CharmBuilder() {
         </div>
         <ShareToGallery payload={serializePicks(picks)} ready={full && vibe !== undefined} />
         <SignupForm picks={picks} />
-        <p className="text-center text-xs text-muted">{charms.shareHint}</p>
+        <p className="text-center text-sm text-muted">{charms.shareHint}</p>
       </section>
 
       {/* Catalogue. min-w-0: let the chip row scroll instead of widening the grid. */}
@@ -174,7 +173,7 @@ export function CharmBuilder() {
               type="button"
               onClick={() => setCategory(c.id)}
               aria-pressed={category === c.id}
-              className={`shrink-0 rounded-full border px-3 py-1 text-sm ${
+              className={`shrink-0 rounded-full border min-h-10 px-4 text-[15px] ${
                 category === c.id
                   ? "border-ink bg-ink text-paper"
                   : "border-line bg-surface text-muted hover:text-ink"
@@ -201,7 +200,7 @@ export function CharmBuilder() {
                 >
                   <Image src={`/charms/${c.id}.webp`} alt="" fill sizes="(min-width: 640px) 110px, 22vw" unoptimized className="object-contain p-0.5" />
                   {picked && (
-                    <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-rose text-[10px] font-semibold text-rose-ink">
+                    <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-rose text-xs font-semibold text-rose-ink">
                       &#10003;
                     </span>
                   )}
