@@ -11,7 +11,7 @@ const SECONDS_PER_TILE = 2.4;
 
 export function CharmStrip() {
   return (
-    <div aria-hidden className="overflow-hidden border-y border-line bg-surface py-4">
+    <div aria-hidden className="overflow-hidden bg-blush py-6">
       <div
         className="motion-safe-only flex w-max animate-marquee gap-3"
         style={{ animationDuration: `${Math.round(sample.length * SECONDS_PER_TILE)}s` }}

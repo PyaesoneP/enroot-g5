@@ -1,30 +1,35 @@
 @import "tailwindcss";
 
-/* Palette taken from the charms: black faces, pink accents, polished steel,
-   on a warm cream "table". Components use the semantic names (bg-paper,
-   text-ink, ...) so dark mode is a variable swap, not dark: variants. */
+/* A jewel box: wine velvet holds the steel bracelet, the lid is lined in blush.
+   Components use the semantic names (bg-paper, text-ink, ...) so dark mode is
+   a variable swap, not dark: variants. Velvet stays velvet in both. */
 :root {
-  --paper: #fbf7f2;
+  --paper: #ffffff;
   --surface: #ffffff;
-  --ink: #1d1518;
-  --muted: #6f6266;
-  --line: #eadfd9;
-  --blush: #f8dbe3;
-  --rose: #d6336c;
+  --ink: #2b0a17;
+  --muted: #755661;
+  --line: #ecdbe0;
+  --blush: #f9e6ea;
+  --rose: #8f1f47;
   --rose-ink: #ffffff;
   --steel: #c9c9ce;
+  --velvet: #4a0d25;
+  --velvet-deep: #35071a;
+  --velvet-lit: #7a1c40;
+  --on-velvet: #fff3f5;
+  --on-velvet-soft: #e6bcc8;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #141012;
-    --surface: #1e181b;
-    --ink: #f6eef0;
-    --muted: #b3a5aa;
-    --line: #362c30;
-    --blush: #3a2028;
-    --rose: #f0679a;
-    --rose-ink: #1d1518;
+    --paper: #1c0a12;
+    --surface: #2a121c;
+    --ink: #fbedf0;
+    --muted: #c4a2ad;
+    --line: #482633;
+    --blush: #3d1826;
+    --rose: #f3b3c5;
+    --rose-ink: #35071a;
     --steel: #6b6b72;
   }
 }
@@ -39,9 +44,12 @@
   --color-rose: var(--rose);
   --color-rose-ink: var(--rose-ink);
   --color-steel: var(--steel);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-fraunces);
+  --color-velvet: var(--velvet);
+  --color-velvet-deep: var(--velvet-deep);
+  --color-on-velvet: var(--on-velvet);
+  --color-on-velvet-soft: var(--on-velvet-soft);
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-bodoni);
 
   --animate-sway: sway 9s ease-in-out infinite alternate;
   --animate-marquee: marquee 60s linear infinite;
@@ -55,6 +63,34 @@
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
+}
+
+/* Light falling on velvet, from above the clasp. */
+.velvet {
+  background: radial-gradient(90% 130% at 74% 12%, var(--velvet-lit), var(--velvet) 48%, var(--velvet-deep));
+  color: var(--on-velvet);
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+/* Bodoni's display cut thins its strokes until they vanish on velvet, so every
+   size uses a sturdier text cut. */
+.font-display {
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 15;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+
+.velvet :focus-visible,
+header :focus-visible {
+  outline-color: var(--on-velvet);
 }
 
 @media (prefers-reduced-motion: reduce) {

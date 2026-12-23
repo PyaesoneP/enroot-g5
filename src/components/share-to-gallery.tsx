@@ -55,7 +55,7 @@ export function ShareToGallery({ payload, ready }: { payload: string; ready: boo
           >
             {status === "sending" ? "Sharing..." : "Share to gallery"}
           </button>
-          {ready && <p className="text-xs text-muted">{gallery.shareNotice}</p>}
+          {ready && <p className="text-sm text-muted">{gallery.shareNotice}</p>}
         </>
       )}
       {message && (

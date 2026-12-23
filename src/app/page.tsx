@@ -14,7 +14,7 @@ async function LiveCount() {
   const count = await rsvpCount();
   if (count === null) return null;
   return (
-    <p className="mt-4 text-sm font-semibold text-rose">
+    <p className="mt-3 font-semibold">
       {count} {count === 1 ? "person has" : "people have"} signed up
     </p>
   );
@@ -25,86 +25,65 @@ export default async function Home() {
   return (
     <main>
       {/* Hero */}
-      <section className="mx-auto grid w-full max-w-5xl items-center gap-10 px-6 pt-10 pb-12 sm:pt-16 md:grid-cols-[1.1fr_1fr]">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-rose">
-            {event.theme} &middot; {event.cohort}
-          </p>
-          <h1 className="mt-3 font-display text-5xl font-semibold leading-[1.02] tracking-tight [font-variation-settings:'SOFT'_100] sm:text-6xl">
-            {event.name}
-          </h1>
-          <p className="mt-4 max-w-prose text-lg leading-8 text-muted">{over ? event.past.summary : event.summary}</p>
+      <section className="velvet overflow-hidden">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-x-8 gap-y-4 px-6 pt-8 pb-14 md:grid-cols-[1.05fr_1fr] md:pt-10 md:pb-20">
+          <div>
+            <h1 className="font-display text-6xl leading-[.95] font-medium tracking-tight sm:text-8xl">{event.name}</h1>
+            <p className="mt-6 max-w-[44ch] text-lg leading-8 text-on-velvet-soft">{over ? event.past.summary : event.summary}</p>
 
-          {/* Key facts: above the fold on a 360 px phone (SRS F-01) */}
-          <dl className="mt-6 grid max-w-md grid-cols-[auto_1fr] gap-x-5 gap-y-2 rounded-2xl border border-line bg-surface p-4 text-sm">
-            {[
-              { term: "When", value: `${event.dateLabel}, ${event.timeLabel}` },
-              { term: "Where", value: event.venue },
-            ].map((fact) => (
-              <div key={fact.term} className="contents">
-                <dt className="font-semibold text-rose">{fact.term}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+            {/* Key facts: above the fold on a 360 px phone (SRS F-01) */}
+            <dl className="mt-6 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
+              {[
+                { term: "When", value: `${event.dateLabel}, ${event.timeLabel}` },
+                { term: "Where", value: event.venue },
+              ].map((fact) => (
+                <div key={fact.term} className="contents">
+                  <dt className="text-on-velvet-soft">{fact.term}</dt>
+                  <dd className="font-semibold">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/make"
-              className="inline-flex items-center rounded-full bg-rose px-5 py-3 text-sm font-semibold text-rose-ink shadow-sm hover:opacity-90"
-            >
-              Make your bracelet
-            </Link>
-            <Link
-              href="/activity"
-              className="inline-flex items-center rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold hover:border-ink"
-            >
-              How it works
-            </Link>
-            {over && (
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Link
-                href="/gallery"
-                className="inline-flex items-center rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold hover:border-ink"
+                href="/make"
+                className="inline-flex min-h-13 items-center rounded-full bg-on-velvet px-7 font-semibold text-velvet transition-colors hover:bg-white"
               >
-                See the gallery
+                Make your bracelet
               </Link>
-            )}
+              <Link href={over ? "/gallery" : "/activity"} className="py-2 font-semibold underline decoration-on-velvet-soft underline-offset-8 hover:decoration-2">
+                {over ? "See the gallery" : "How it works"}
+              </Link>
+            </div>
+            <p className="mt-6 max-w-[52ch] text-on-velvet-soft">{over ? event.past.status : event.status}</p>
+            {!over && <LiveCount />}
           </div>
-          <p className="mt-4 max-w-prose text-sm text-muted">{over ? event.past.status : event.status}</p>
-          {!over && <LiveCount />}
-        </div>
 
-        <div className="relative mx-auto w-full max-w-sm">
-          <div aria-hidden className="absolute inset-x-[2%] inset-y-[18%] rounded-full bg-blush blur-2xl" />
-          <Bracelet picks={placeAtDefaults(charms.heroCharms)} spin label="A sample bracelet" />
+          <div className="mx-auto w-full max-w-md md:max-w-none lg:scale-130">
+            <Bracelet picks={placeAtDefaults(charms.heroCharms)} spin label="A sample bracelet" />
+          </div>
         </div>
       </section>
 
       <CharmStrip />
 
       {/* Timeline */}
-      <section className="mx-auto w-full max-w-5xl px-6 pt-14">
-        <h2 className="font-display text-2xl font-semibold [font-variation-settings:'SOFT'_100]">
-          Road to 19 November
-        </h2>
-        <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto w-full max-w-6xl px-6 pt-16">
+        <h2 className="font-display text-4xl font-medium tracking-tight sm:text-5xl">Road to 19 November</h2>
+        <ol className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {event.timeline.map((step, i) => (
-            <li
-              key={i}
-              className={`flex items-start gap-3 rounded-2xl border p-4 ${
-                step.done ? "border-line bg-surface" : "border-dashed border-line"
-              }`}
-            >
+            <li key={i} className="flex gap-4 border-t border-line py-5">
+              {/* A closed link for what has happened, an open one for what has not. */}
               <span
-                className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-                  step.done ? "bg-rose text-rose-ink" : "border border-line text-muted"
-                }`}
-              >
-                {step.done ? "✓" : i + 1}
-              </span>
+                aria-hidden
+                className={`mt-1.5 h-3.5 w-5 shrink-0 rounded-[4px] border-2 border-rose ${step.done ? "bg-rose" : ""}`}
+              />
               <div>
-                <p className="text-sm font-semibold">{step.label}</p>
-                <p className="text-sm text-muted">{step.detail}</p>
+                <p className="font-semibold">
+                  {step.label}
+                  <span className="sr-only">{step.done ? " (done)" : " (still to come)"}</span>
+                </p>
+                <p className="mt-0.5 text-muted">{step.detail}</p>
               </div>
             </li>
           ))}

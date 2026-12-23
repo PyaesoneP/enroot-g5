@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { AutoRefresh } from "@/components/auto-refresh";
 import { DeleteOwnButton } from "@/components/delete-own-button";
+import { PageIntro } from "@/components/page-intro";
 import { WallForm } from "@/components/wall-form";
 import { event, wall } from "@/lib/content";
 import { listWall, wallOpen } from "@/lib/db";
@@ -36,15 +37,13 @@ export default async function WallPage() {
   const over = isEventOver();
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col px-6 pt-10 sm:pt-16">
+    <main>
       {!over && <AutoRefresh seconds={REFRESH_SEC} />}
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-rose">{event.name}</p>
-      <h1 className="mt-3 font-display text-4xl font-semibold leading-tight tracking-tight [font-variation-settings:'SOFT'_100] sm:text-5xl">
-        {wall.title}
-      </h1>
-      <p className="mt-3 max-w-prose text-lg leading-8 text-muted">{wall.intro}</p>
-
-      <div className="mt-8 grid gap-8 lg:grid-cols-[360px_1fr] lg:items-start">
+      <PageIntro title={wall.title}>
+        <p>{wall.intro}</p>
+      </PageIntro>
+      <div className="mx-auto flex w-full max-w-6xl flex-col px-6 pt-10 sm:pt-14">
+      <div className="grid gap-8 lg:grid-cols-[360px_1fr] lg:items-start">
         <section aria-label="Write a post" className="rounded-3xl border border-line bg-surface p-5 lg:sticky lg:top-20">
           {over || open === false ? (
             <p className="text-sm text-muted">{over ? wall.past : wall.closed}</p>
@@ -70,7 +69,7 @@ export default async function WallPage() {
                   }`}
                 >
                   <p className="whitespace-pre-line break-words leading-7">{post.body}</p>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
                     <span className="min-w-0 break-words">
                       <span className="font-semibold text-ink">{post.name ?? wall.anonymous}</span>
                       {" · "}
@@ -89,9 +88,10 @@ export default async function WallPage() {
             </ul>
           )}
           {posts !== null && posts.length === SHOWN && (
-            <p className="mt-4 text-xs text-muted">Showing the newest {SHOWN} posts.</p>
+            <p className="mt-4 text-sm text-muted">Showing the newest {SHOWN} posts.</p>
           )}
         </section>
+      </div>
       </div>
     </main>
   );

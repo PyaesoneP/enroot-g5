@@ -171,7 +171,7 @@ export function Bracelet({
               type="button"
               onClick={() => setTurn(turn + b.by)}
               aria-label={b.label}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-paper text-xs text-muted hover:border-ink hover:text-ink"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-paper text-sm text-muted hover:border-ink hover:text-ink"
             >
               {b.glyph}
             </button>
